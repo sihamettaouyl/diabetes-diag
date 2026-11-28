@@ -185,3 +185,23 @@ Le seuil de 0,5 est une règle de classification pédagogique, pas un seuil méd
 
 
 
+
+
+## CI/CD (GitHub Actions)
+
+Le workflow `.github/workflows/ci.yml` s'exécute automatiquement à chaque `push` :
+
+| Stage | Rôle | Outil |
+|-------|------|-------|
+| `lint` | Qualité du code | flake8 |
+| `test` | Tests unitaires + API (échec = pipeline rouge) | pytest |
+| `build` | Entraîne le modèle, construit l'image Docker | python, docker |
+| `deploy` | Publie l'image sur ghcr.io (branche `main` uniquement) | docker |
+
+Lancer la même chose en local :
+
+```bash
+pip install -r requirements-dev.txt
+flake8 .
+pytest --cov=.
+```
