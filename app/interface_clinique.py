@@ -15,7 +15,7 @@ class ClinicalPredictor:
 
         probability = self.model.predict_proba(X)[0]
 
-        if probability >= 0.5:
+        if probability >= 0.99:
             return "Diabétique"
         else:
             return "Non diabétique"
