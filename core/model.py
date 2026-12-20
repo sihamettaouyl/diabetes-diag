@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 
 class BaseModel(ABC):
+    """Interface Stratégie : contrat commun à tous les modèles."""
 
     def __init__(self, features):
         self.features = features

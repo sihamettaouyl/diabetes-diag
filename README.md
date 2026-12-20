@@ -31,6 +31,8 @@ diabetes_diag/
 │   ├── model.py
 │   ├── logistic_regression.py
 │   ├── neural_network.py
+│   ├── svm.py
+│   ├── model_registry.py
 │   └── optimizer.py
 │
 ├── pipeline/
@@ -67,6 +69,8 @@ Le fichier `models/diabetes_model.pkl` est généré après l'entraînement. Il 
 | `core/model.py` | Définit l'interface commune des modèles. |
 | `core/logistic_regression.py` | Implémente la régression logistique. |
 | `core/neural_network.py` | Propose un modèle neuronal alternatif. |
+| `core/svm.py` | Implémente le SVM. |
+| `core/model_registry.py` | Associe un nom à chaque modèle disponible. |
 | `core/optimizer.py` | Configure le classificateur. |
 | `utils/preprocessing.py` | Gère les valeurs manquantes et la normalisation. |
 | `utils/metrics.py` | Calcule les métriques de classification. |
@@ -138,6 +142,13 @@ Les exemples fictifs utilisés pendant le développement servent uniquement à v
 python main.py
 ```
 
+Par défaut, le modèle est la régression logistique. Pour en choisir un autre :
+
+```powershell
+python main.py --model svm
+python main.py --model neural_network
+```
+
 Le programme :
 1. Charge les données.
 2. Sépare les données d'entraînement et de test.
@@ -150,6 +161,19 @@ Les métriques calculées sont :
 - Precision
 - Recall
 - F1-score
+
+### Design pattern Stratégie
+
+| Rôle | Élément |
+|---|---|
+| Stratégie (interface) | `BaseModel` |
+| Stratégies concrètes | `DiabetesLogisticRegression`, `DiabetesNeuralNetwork`, `DiabetesSVM` |
+| Contexte | `Trainer` |
+| Client | `main.py` |
+
+`Trainer` reçoit le modèle dans son constructeur et n'utilise que l'interface `BaseModel`.
+Pour ajouter un modèle : créer une classe qui hérite de `BaseModel`, puis l'ajouter au
+dictionnaire `MODELS` de `core/model_registry.py`. Le pipeline ne change pas.
 
 ## 8. Lancer l'interface graphique
 

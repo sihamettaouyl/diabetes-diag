@@ -5,6 +5,7 @@ from core.dataset import DiabetesDataset
 from core.logistic_regression import DiabetesLogisticRegression
 from core.model import BaseModel
 from core.neural_network import DiabetesNeuralNetwork
+from core.svm import DiabetesSVM
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +21,7 @@ def test_base_model_is_abstract():
 
 
 @pytest.mark.parametrize(
-    "model_class", [DiabetesLogisticRegression, DiabetesNeuralNetwork]
+    "model_class", [DiabetesLogisticRegression, DiabetesNeuralNetwork, DiabetesSVM]
 )
 def test_models_train_and_predict_probabilities(model_class, xy):
     features, X, y = xy
